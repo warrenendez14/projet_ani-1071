@@ -1,32 +1,28 @@
+Le foot aux capsules
 
-# Le foot aux capsules
+Le but:
+Le foot aux capsules est un jeu de football qui oppose deux joueurs sur le même ordinateur. Chaque joueur contrôle une équipe de capsules de bouteilles et doit envoyer un petit ballon dans le but adverse.
 
-## Le but
+Le jeu reproduit le principe du football aux capsules pratiqué sur une table ou par terre.
 
-Le jeu consiste à jouer au football avec deux équipes de capsules de bouteilles et un petit ballon, sur un terrain vu de dessus. Deux joueurs jouent devant le même ordinateur. Chaque joueur doit essayer de marquer cinq buts avant son adversaire.
+Les règles:
+Chaque joueur joue à tour de rôle. Il sélectionne une de ses capsules avec le clic gauche de la souris, tire en arrière pour choisir la direction et la puissance, puis relâche pour effectuer une pichenette.
 
-## Les règles
+Une capsule qui touche le ballon permet au joueur de rejouer, avec un maximum de trois tentatives. Si une capsule touche d'abord une capsule adverse, il y a faute et l'adversaire bénéficie de deux tentatives.
 
-- Chaque joueur contrôle une équipe de capsules.
-- Les joueurs jouent chacun leur tour.
-- À son tour, un joueur choisit une capsule et lui donne une pichenette à la souris.
-- Pour effectuer une pichenette, le joueur tire en arrière avec la souris. La direction et la force sont visibles avant de relâcher.
-- Le déplacement des capsules et du ballon dépend du frottement du sol : table lisse, ciment ou terre battue.
-- Les capsules, le ballon et les bords du terrain peuvent entrer en collision.
-- Si une capsule touche le ballon, le joueur rejoue, avec un maximum de trois fois.
-- Si une capsule touche d'abord une capsule adverse, il y a faute et l'adversaire joue deux fois.
-- Le tour ne passe à l'autre joueur que lorsque toutes les capsules et le ballon sont complètement arrêtés.
+Les capsules et le ballon se déplacent selon le type de sol : table lisse, ciment ou terre battue. Ils peuvent se heurter entre eux et rebondir contre les bords du terrain.
 
-## La victoire
+Le joueur suivant ne commence que lorsque toutes les capsules et le ballon sont complètement arrêtés.
 
+La victoire:
 Le premier joueur qui marque cinq buts gagne la partie.
 
-## La défaite
+La défaite:
+Le joueur qui laisse son adversaire marquer cinq buts en premier perd la partie.
 
-Le joueur qui atteint cinq buts après son adversaire perd la partie.
-
-## La contrainte : « un seul bouton »
+La contrainte : « un seul bouton »
 
 Comment mon jeu la respecte :
+Le jeu utilise uniquement le bouton gauche de la souris pour toutes les actions. Le joueur clique sur une capsule pour la sélectionner, maintient le même bouton et déplace la souris vers l'arrière pour choisir la direction et la puissance de la pichenette. Il relâche ensuite ce bouton pour lancer la capsule.
 
-Le jeu utilise un seul bouton de la souris pour réaliser les actions. Le joueur maintient ce bouton pour tirer une pichenette en arrière, visualise la direction et la force, puis relâche le même bouton pour lancer la capsule. La sélection de la capsule et les actions nécessaires au jeu sont également organisées autour de ce bouton unique. Aucun autre bouton n'est nécessaire pour jouer.
+La sélection, la visée et le tir sont donc réalisés avec un seul bouton. Aucun clic droit ni bouton supplémentaire n'est nécessaire.
