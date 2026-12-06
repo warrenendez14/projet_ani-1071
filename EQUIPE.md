@@ -13,7 +13,7 @@ tests/ : Tol I Chimi Glenn
 -Vérification des dix actions.
 -Vérification du fonctionnement de la logique.
 
-écran/ : Waren et Tol I Chimi Glenn
+ecran/ : Waren et Tol I Chimi Glenn
 -Création de l'interface graphique.
 -Gestion des interactions à la souris.
 -Affichage du terrain, des capsules et du score.
