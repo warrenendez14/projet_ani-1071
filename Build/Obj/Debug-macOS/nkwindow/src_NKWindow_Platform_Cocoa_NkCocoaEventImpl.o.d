@@ -1,0 +1,22 @@
+/Users/macos/projet_ani-1071/Build/Obj/Debug-macOS/nkwindow/src_NKWindow_Platform_Cocoa_NkCocoaEventImpl.o: \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/NkCocoaEventImpl.mm \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/NkCocoaEventImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/IEventImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/NkEvent.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkEventTypes.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/../NkTypes.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkWindowEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkKeyboardEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkScancode.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkMouseEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkTouchEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkGamepadEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkDropEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/NkCocoaWindowImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/IWindowImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/NkWindowConfig.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/NkTypes.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/NkSafeArea.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/NkSurface.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/NkPlatformDetect.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Platform/Cocoa/../../Core/Events/NkKeycodeMap.h

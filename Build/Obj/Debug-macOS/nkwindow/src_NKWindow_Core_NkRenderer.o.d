@@ -1,0 +1,27 @@
+/Users/macos/projet_ani-1071/Build/Obj/Debug-macOS/nkwindow/src_NKWindow_Core_NkRenderer.o: \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkRenderer.cpp \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkRenderer.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkSurface.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkTypes.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkPlatformDetect.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkWindow.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkWindowConfig.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkSafeArea.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkEvent.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkEventTypes.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/../NkTypes.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkWindowEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkKeyboardEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkScancode.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkMouseEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkTouchEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkGamepadEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/Events/NkDropEvents.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/IWindowImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/IEventImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/NkSystem.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/IRendererImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/../Renderer/Software/NkSoftwareRendererImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/../Renderer/Software/../../Core/IRendererImpl.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/../Renderer/NkRendererStubs.h \
+  /Users/macos/projet_ani-1071/NKWindow/src/NKWindow/Core/../Renderer/../Core/IRendererImpl.h
