@@ -1,3 +1,4 @@
+
 #ifndef JEU_HPP
 #define JEU_HPP
 
@@ -13,12 +14,10 @@ protected:
 
 public:
     ElementJeu(double px, double py);
-
     virtual ~ElementJeu() = default;
 
     double getX() const;
     double getY() const;
-
     double getVx() const;
     double getVy() const;
 
@@ -28,7 +27,7 @@ public:
     virtual std::string type() const = 0;
 };
 
-// Classe Capsule
+// Capsule
 class Capsule : public ElementJeu {
 private:
     std::string equipe;
@@ -42,7 +41,7 @@ public:
     std::string type() const override;
 };
 
-// Classe Ballon
+// Ballon
 class Ballon : public ElementJeu {
 public:
     Ballon(double x, double y);
@@ -52,7 +51,7 @@ public:
     std::string type() const override;
 };
 
-// Classe But
+// But
 class But : public ElementJeu {
 private:
     double largeur;
@@ -63,7 +62,31 @@ public:
 
     bool contient(double px, double py) const;
 
+    double getLargeur() const;
+    double getHauteur() const;
+
     std::string type() const override;
+};
+
+// Modèle central du jeu
+class Jeu {
+private:
+    Capsule capsuleRouge;
+    Capsule capsuleBleue;
+    Ballon ballon;
+
+    But butGauche;
+    But butDroit;
+
+public:
+    Jeu();
+
+    const Capsule& getCapsuleRouge() const;
+    const Capsule& getCapsuleBleue() const;
+    const Ballon& getBallon() const;
+
+    const But& getButGauche() const;
+    const But& getButDroit() const;
 };
 
 #endif

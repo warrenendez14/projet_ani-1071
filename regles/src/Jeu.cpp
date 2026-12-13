@@ -24,24 +24,31 @@ void ElementJeu::deplacer(double t) {
 Capsule::Capsule(double a, double b, const std::string& e)
     : ElementJeu(a, b), equipe(e) {}
 
-std::string Capsule::getEquipe() const { return equipe; }
+std::string Capsule::getEquipe() const {
+    return equipe;
+}
 
 void Capsule::pichenette(double a, double b) {
     vx += a;
     vy += b;
 }
 
-std::string Capsule::type() const { return "Capsule"; }
+std::string Capsule::type() const {
+    return "Capsule";
+}
 
 // Ballon
-Ballon::Ballon(double a, double b) : ElementJeu(a, b) {}
+Ballon::Ballon(double a, double b)
+    : ElementJeu(a, b) {}
 
 void Ballon::frapper(double a, double b) {
     vx += a;
     vy += b;
 }
 
-std::string Ballon::type() const { return "Ballon"; }
+std::string Ballon::type() const {
+    return "Ballon";
+}
 
 // But
 But::But(double a, double b, double l, double h)
@@ -52,5 +59,42 @@ bool But::contient(double a, double b) const {
            b >= y && b <= y + hauteur;
 }
 
-std::string But::type() const { return "But"; }
+double But::getLargeur() const {
+    return largeur;
+}
 
+double But::getHauteur() const {
+    return hauteur;
+}
+
+std::string But::type() const {
+    return "But";
+}
+
+// Jeu
+Jeu::Jeu()
+    : capsuleRouge(200, 360, "Rouge"),
+      capsuleBleue(1080, 360, "Bleue"),
+      ballon(640, 360),
+      butGauche(20, 270, 30, 180),
+      butDroit(1230, 270, 30, 180) {}
+
+const Capsule& Jeu::getCapsuleRouge() const {
+    return capsuleRouge;
+}
+
+const Capsule& Jeu::getCapsuleBleue() const {
+    return capsuleBleue;
+}
+
+const Ballon& Jeu::getBallon() const {
+    return ballon;
+}
+
+const But& Jeu::getButGauche() const {
+    return butGauche;
+}
+
+const But& Jeu::getButDroit() const {
+    return butDroit;
+}

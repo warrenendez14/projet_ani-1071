@@ -25,9 +25,8 @@ int nkmain(const nkentseu::NkEntryState&)
         return -2;
     }
 
-    Capsule rouge(200, 300, "Rouge");
-    Capsule bleue(400, 300, "Bleue");
-    Ballon ballon(300, 200);
+    // Le jeu possède maintenant tous les objets
+    Jeu jeu;
 
     auto& events = nkentseu::EventSystem::Instance();
 
@@ -46,25 +45,73 @@ int nkmain(const nkentseu::NkEntryState&)
         int w = static_cast<int>(size.x);
         int h = static_cast<int>(size.y);
 
+        const Capsule& rouge = jeu.getCapsuleRouge();
+        const Capsule& bleue = jeu.getCapsuleBleue();
+        const Ballon& ballon = jeu.getBallon();
+
+        const But& butGauche = jeu.getButGauche();
+        const But& butDroit = jeu.getButDroit();
+
         renderer.BeginFrame();
 
-        renderer.FillRect(0, 0, w, h,
-            nkentseu::Renderer::PackColor(35, 125, 65));
+        // Terrain
+        renderer.FillRect(
+            0, 0, w, h,
+            nkentseu::Renderer::PackColor(35, 125, 65)
+        );
 
-        renderer.DrawRect(25, 25, w - 50, h - 50,
-            nkentseu::Renderer::PackColor(255, 255, 255));
+        // Limites du terrain
+        renderer.DrawRect(
+            25, 25, w - 50, h - 50,
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
 
-        renderer.DrawLine(w / 2, 25, w / 2, h - 25,
-            nkentseu::Renderer::PackColor(255, 255, 255));
+        // Ligne centrale
+        renderer.DrawLine(
+            w / 2, 25, w / 2, h - 25,
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
 
-        renderer.FillCircle(rouge.getX(), rouge.getY(), 18,
-            nkentseu::Renderer::PackColor(220, 45, 45));
+        // Buts
+        renderer.DrawRect(
+            static_cast<int>(butGauche.getX()),
+            static_cast<int>(butGauche.getY()),
+            static_cast<int>(butGauche.getLargeur()),
+            static_cast<int>(butGauche.getHauteur()),
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
 
-        renderer.FillCircle(bleue.getX(), bleue.getY(), 18,
-            nkentseu::Renderer::PackColor(45, 90, 230));
+        renderer.DrawRect(
+            static_cast<int>(butDroit.getX()),
+            static_cast<int>(butDroit.getY()),
+            static_cast<int>(butDroit.getLargeur()),
+            static_cast<int>(butDroit.getHauteur()),
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
 
-        renderer.FillCircle(ballon.getX(), ballon.getY(), 10,
-            nkentseu::Renderer::PackColor(255, 255, 255));
+        // Capsule rouge
+        renderer.FillCircle(
+            static_cast<int>(rouge.getX()),
+            static_cast<int>(rouge.getY()),
+            18,
+            nkentseu::Renderer::PackColor(220, 45, 45)
+        );
+
+        // Capsule bleue
+        renderer.FillCircle(
+            static_cast<int>(bleue.getX()),
+            static_cast<int>(bleue.getY()),
+            18,
+            nkentseu::Renderer::PackColor(45, 90, 230)
+        );
+
+        // Ballon
+        renderer.FillCircle(
+            static_cast<int>(ballon.getX()),
+            static_cast<int>(ballon.getY()),
+            10,
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
 
         renderer.EndFrame();
         renderer.Present();

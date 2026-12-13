@@ -40,6 +40,16 @@
 #   include <cstdint>
 #endif
 
+#if defined(NKENTSEU_PLATFORM_MACOS)
+namespace nkentseu {
+    void NkCocoaBlitSoftwareFramebuffer(
+        void* metalLayer,
+        const NkU8* pixels,
+        NkU32 width,
+        NkU32 height
+    );
+}
+#endif
 namespace nkentseu {
 
     // ---------------------------------------------------------------------------
@@ -170,6 +180,13 @@ namespace nkentseu {
         BlitANW(surface, w, h);
     #elif defined(NKENTSEU_PLATFORM_WASM)
         BlitWASM(surface, w, h);
+    #elif defined(NKENTSEU_PLATFORM_MACOS)
+        NkCocoaBlitSoftwareFramebuffer(
+            surface.metalLayer,
+            mBuffer.data(),
+            w,
+            h
+        );
     #else
         (void)surface;
         (void)w;

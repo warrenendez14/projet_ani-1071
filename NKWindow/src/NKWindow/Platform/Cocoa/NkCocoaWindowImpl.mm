@@ -455,4 +455,18 @@ void NkCocoaWindowImpl::BlitSoftwareFramebuffer(const NkU8* rgba8, NkU32 w, NkU3
     }
 }
 
+
+void NkCocoaBlitSoftwareFramebuffer(void* layer, const NkU8* pixels, NkU32 w, NkU32 h)
+{
+    if (!layer || !pixels || !w || !h) return;
+    @autoreleasepool {
+        CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
+        if (!cs) return;
+        CGDataProviderRef dp = CGDataProviderCreateWithData(nullptr, pixels, (std::size_t)w*h*4, nullptr);
+        if (!dp) { CGColorSpaceRelease(cs); return; }
+        CGImageRef img = CGImageCreate(w,h,8,32,w*4,cs,kCGBitmapByteOrder32Big|kCGImageAlphaPremultipliedLast,dp,nullptr,false,kCGRenderingIntentDefault);
+        if (img) { [(CAMetalLayer*)layer setContents:(__bridge id)img]; CGImageRelease(img); }
+        CGDataProviderRelease(dp); CGColorSpaceRelease(cs);
+    }
+}
 } // namespace nkentseu
