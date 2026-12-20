@@ -55,6 +55,7 @@
 // Windows
 #if defined(_WIN32) || defined(_WIN64) || defined(__WIN32__) || defined(__WINDOWS__)
     #define NKENTSEU_PLATFORM_WINDOWS
+    #define NKENTSEU_PLATFORM_WIN32
     #define NKENTSEU_PLATFORM_NAME "Windows"
     
     #ifdef _WIN64
