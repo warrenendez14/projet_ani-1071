@@ -72,6 +72,12 @@ int nkmain(const nkentseu::NkEntryState&)
             nkentseu::Renderer::PackColor(255, 255, 255)
         );
 
+        // Cercle central
+        renderer.DrawCircle(
+            w / 2, h / 2, 80,
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
+
         // Buts
         renderer.DrawRect(
             static_cast<int>(butGauche.getX()),
