@@ -1,73 +1,59 @@
-#include <iostream>
-#include <cstdlib>
 #include "Jeu.hpp"
+#include <cassert>
+#include <iostream>
 
-int main() {
-    int total = 0;
+int main()
+{
+    Jeu jeu;
 
-    Capsule rouge(10, 10, "Rouge");
-    Capsule bleue(80, 10, "Bleue");
-    Ballon ballon(45, 20);
-    But but(90, 10, 10, 20);
+    // Scores et état initial
+    assert(jeu.getScoreRouge() == 0);
+    assert(jeu.getScoreBleu() == 0);
+    assert(!jeu.estTerminee());
+    assert(jeu.getEquipeQuiJoue() == "Rouge");
 
-    std::cout << "DEBUT DES TESTS DU FOOT AUX CAPSULES\n\n";
+    // Les équipes possèdent cinq capsules
+    assert(jeu.getCapsulesRouges().size() == 5);
+    assert(jeu.getCapsulesBleues().size() == 5);
 
-    // Etape 1
-    total++;
-    std::cout << "Etape 1 : creation capsule rouge -> "
-              << (rouge.getX() == 10 ? "OK" : "ECHEC") << "\n";
+    for (const auto& c : jeu.getCapsulesRouges())
+        assert(c.getEquipe() == "Rouge");
 
-    // Etape 2
-    total++;
-    std::cout << "Etape 2 : creation capsule bleue -> "
-              << (bleue.getX() == 80 ? "OK" : "ECHEC") << "\n";
+    for (const auto& c : jeu.getCapsulesBleues())
+        assert(c.getEquipe() == "Bleue");
 
-    // Etape 3
-    total++;
-    std::cout << "Etape 3 : creation ballon -> "
-              << (ballon.getX() == 45 ? "OK" : "ECHEC") << "\n";
+    // Le rouge joue
+    jeu.pichenetteRouge(0, 100, 0);
+    assert(jeu.getCapsulesRouges()[0].getVx() == 100);
 
-    // Etape 4
-    total++;
-    std::cout << "Etape 4 : creation but -> "
-              << (but.getX() == 90 ? "OK" : "ECHEC") << "\n";
+    // Le bleu ne peut pas jouer pendant le tour rouge
+    jeu.pichenetteBleue(0, -100, 0);
+    assert(jeu.getCapsulesBleues()[0].getVx() == 0);
 
-    // Etape 5
-    rouge.pichenette(5, 2);
-    total++;
-    std::cout << "Etape 5 : pichenette rouge -> "
-              << (rouge.getVx() == 5 ? "OK" : "ECHEC") << "\n";
+    // Le tir rouge se termine sans toucher le ballon
+    for (int i = 0; i < 300; ++i)
+        jeu.mettreAJour(0.05);
 
-    // Etape 6
-    rouge.deplacer(1);
-    total++;
-    std::cout << "Etape 6 : deplacement rouge -> "
-              << (rouge.getX() == 15 ? "OK" : "ECHEC") << "\n";
+    assert(jeu.getEquipeQuiJoue() == "Bleue");
 
-    // Etape 7
-    bleue.deplacer(2);
-    total++;
-    std::cout << "Etape 7 : deplacement bleue -> "
-              << (bleue.getX() == 80 ? "OK" : "ECHEC") << "\n";
+    // Le bleu peut maintenant jouer
+    jeu.pichenetteBleue(0, -100, 0);
+    assert(jeu.getCapsulesBleues()[0].getVx() == -100);
 
-    // Etape 8
-    ballon.frapper(3, 0);
-    ballon.deplacer(1);
-    total++;
-    std::cout << "Etape 8 : deplacement ballon -> "
-              << (ballon.getX() == 48 ? "OK" : "ECHEC") << "\n";
+    // Le rouge ne peut pas jouer pendant le tour bleu
+    jeu.pichenetteRouge(1, 100, 0);
+    assert(jeu.getCapsulesRouges()[1].getVx() == 0);
 
-    // Etape 9
-    total++;
-    std::cout << "Etape 9 : identification capsule -> "
-              << (rouge.type() == "Capsule" ? "OK" : "ECHEC") << "\n";
+    // Réinitialisation
+    jeu.reinitialiserPartie();
 
-    // Etape 10
-    total++;
-    std::cout << "Etape 10 : detection dans le but -> "
-              << (but.contient(95, 15) ? "OK" : "ECHEC") << "\n";
+    assert(jeu.getScoreRouge() == 0);
+    assert(jeu.getScoreBleu() == 0);
+    assert(jeu.getEquipeQuiJoue() == "Rouge");
+    assert(!jeu.estTerminee());
+    assert(jeu.getCapsulesRouges()[0].getX() == 200);
+    assert(jeu.getCapsulesBleues()[0].getX() == 1080);
 
-    std::cout << "\n10 etapes executees.\n";
-
+    std::cout << "\nTOUS LES TESTS PASSENT !\n";
     return 0;
 }
