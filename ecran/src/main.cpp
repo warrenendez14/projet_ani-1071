@@ -48,6 +48,7 @@ int nkmain(const nkentseu::NkEntryState&)
         const Capsule& rouge = jeu.getCapsuleRouge();
         const Capsule& bleue = jeu.getCapsuleBleue();
         const Ballon& ballon = jeu.getBallon();
+        jeu.enregistrerBut(ballon.getX(), ballon.getY());
 
         const But& butGauche = jeu.getButGauche();
         const But& butDroit = jeu.getButDroit();
