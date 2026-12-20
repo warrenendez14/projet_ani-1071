@@ -79,11 +79,13 @@ private:
     But butDroit;
     int scoreRouge;
     int scoreBleue;
+    bool butDejaCompte;
 public:
     Jeu();
     
     void marquerBut(const std::string& equipe);
     std::string equipeQuiMarque(double xBallon, double yBallon) const;
+    bool enregistrerBut(double xBallon, double yBallon);
     int getScoreRouge() const;
     int getScoreBleue() const;
 

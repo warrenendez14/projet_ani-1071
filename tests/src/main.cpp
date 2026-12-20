@@ -73,6 +73,26 @@ verifier("Etape 14 : but bleu ajoute un point",
 
          verifier("Etape 17 : aucun but au centre",
                   jeu.equipeQuiMarque(640, 360) == ""); 
+                  
+                  verifier("Etape 18 : le premier but est compte",
+                           jeu.enregistrerBut(35, 360));
+
+                  verifier("Etape 19 : le score bleu augmente",
+                           jeu.getScoreBleue() == 2);
+
+                  verifier("Etape 20 : le meme but n'est pas recompte",
+                           !jeu.enregistrerBut(35, 360));
+
+                  verifier("Etape 21 : le score bleu ne double pas",
+                           jeu.getScoreBleue() == 2);
+
+                  jeu.enregistrerBut(640, 360); // Le ballon est sorti du but : le verrou se réarme.
+
+                  verifier("Etape 22 : un nouveau but peut etre compte",
+                           jeu.enregistrerBut(35, 360));
+
+                  verifier("Etape 23 : le nouveau but ajoute un point",
+                           jeu.getScoreBleue() == 3);
     std::cout << "\n" << total << " etapes executees, " << echecs << " echec(s).\n";
     return echecs == 0 ? 0 : 1;
 }

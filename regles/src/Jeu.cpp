@@ -79,7 +79,8 @@ Jeu::Jeu()
       butGauche(20, 270, 30, 180),
       butDroit(1230, 270, 30, 180) ,
       scoreRouge(0),
-      scoreBleue(0) {}
+      scoreBleue(0),
+      butDejaCompte(false) {}
   void Jeu::marquerBut(const std::string& equipe) {
           if (equipe == "Rouge") {
               ++scoreRouge;
@@ -105,6 +106,22 @@ Jeu::Jeu()
           }
 
           return "";
+      }
+      bool Jeu::enregistrerBut(double xBallon, double yBallon) {
+          const std::string equipe = equipeQuiMarque(xBallon, yBallon);
+
+          if (equipe.empty()) {
+              butDejaCompte = false;
+              return false;
+          }
+
+          if (butDejaCompte) {
+              return false;
+          }
+
+          marquerBut(equipe);
+          butDejaCompte = true;
+          return true;
       }
 const Capsule& Jeu::getCapsuleRouge() const {
     return capsuleRouge;
