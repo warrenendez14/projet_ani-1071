@@ -77,17 +77,22 @@ int nkmain(const nkentseu::NkEntryState&)
             w / 2, h / 2, 80,
             nkentseu::Renderer::PackColor(255, 255, 255)
         );
-// Zones devant les buts
-renderer.DrawRect(
-    25, (h - 240) / 2, 110, 240,
-    nkentseu::Renderer::PackColor(255, 255, 255)
-);
-
-renderer.DrawRect(
-    w - 25 - 110, (h - 240) / 2, 110, 240,
-    nkentseu::Renderer::PackColor(255, 255, 255)
-);
-        // Buts
+        // Point central
+        renderer.FillCircle(
+            w / 2, h / 2, 6,
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
+          // Zones devant les buts
+        renderer.DrawRect(
+            25, (h - 240) / 2, 110, 240,
+            nkentseu::Renderer::PackColor(255, 255, 255)
+        );
+                    
+            renderer.DrawRect(
+                w - 25 - 110, (h - 240) / 2, 110, 240,
+                nkentseu::Renderer::PackColor(255, 255, 255)
+            );
+                    // Buts
         renderer.DrawRect(
             static_cast<int>(butGauche.getX()),
             static_cast<int>(butGauche.getY()),
