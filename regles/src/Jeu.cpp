@@ -95,6 +95,17 @@ Jeu::Jeu()
       int Jeu::getScoreBleue() const {
           return scoreBleue;
       }    
+      std::string Jeu::equipeQuiMarque(double xBallon, double yBallon) const {
+          if (butGauche.contient(xBallon, yBallon)) {
+              return "Bleue";
+          }
+
+          if (butDroit.contient(xBallon, yBallon)) {
+              return "Rouge";
+          }
+
+          return "";
+      }
 const Capsule& Jeu::getCapsuleRouge() const {
     return capsuleRouge;
 }

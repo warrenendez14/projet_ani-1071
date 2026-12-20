@@ -65,6 +65,14 @@ verifier("Etape 13 : but rouge ajoute un point",
 jeu.marquerBut("Bleue");
 verifier("Etape 14 : but bleu ajoute un point",
          jeu.getScoreBleue() == 1);
+        verifier("Etape 15 : but gauche pour l'equipe bleue",
+                  jeu.equipeQuiMarque(35, 360) == "Bleue");
+
+         verifier("Etape 16 : but droit pour l'equipe rouge",
+                  jeu.equipeQuiMarque(1245, 360) == "Rouge");
+
+         verifier("Etape 17 : aucun but au centre",
+                  jeu.equipeQuiMarque(640, 360) == ""); 
     std::cout << "\n" << total << " etapes executees, " << echecs << " echec(s).\n";
     return echecs == 0 ? 0 : 1;
 }
