@@ -77,8 +77,24 @@ Jeu::Jeu()
       capsuleBleue(1080, 360, "Bleue"),
       ballon(640, 360),
       butGauche(20, 270, 30, 180),
-      butDroit(1230, 270, 30, 180) {}
+      butDroit(1230, 270, 30, 180) ,
+      scoreRouge(0),
+      scoreBleue(0) {}
+  void Jeu::marquerBut(const std::string& equipe) {
+          if (equipe == "Rouge") {
+              ++scoreRouge;
+          } else if (equipe == "Bleue") {
+              ++scoreBleue;
+          }
+      }
 
+      int Jeu::getScoreRouge() const {
+          return scoreRouge;
+      }
+
+      int Jeu::getScoreBleue() const {
+          return scoreBleue;
+      }    
 const Capsule& Jeu::getCapsuleRouge() const {
     return capsuleRouge;
 }

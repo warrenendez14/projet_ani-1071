@@ -77,16 +77,21 @@ private:
 
     But butGauche;
     But butDroit;
-
+    int scoreRouge;
+    int scoreBleue;
 public:
     Jeu();
+    
+    void marquerBut(const std::string& equipe);
+    int getScoreRouge() const;
+    int getScoreBleue() const;
 
     const Capsule& getCapsuleRouge() const;
     const Capsule& getCapsuleBleue() const;
     const Ballon& getBallon() const;
 
     const But& getButGauche() const;
-    const But& getButDroit() const;
+    const But& getButDroit() const; 
 };
 
 #endif

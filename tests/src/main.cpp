@@ -20,6 +20,7 @@ int main() {
     Capsule bleue(80, 10, "Bleue");
     Ballon ballon(45, 20);
     But but(90, 10, 10, 20);
+Jeu jeu; 
 
     std::cout << "DEBUT DES TESTS DU FOOT AUX CAPSULES\n\n";
 
@@ -50,7 +51,20 @@ int main() {
 
     // Etape 10
     verifier("Etape 10 : detection dans le but", but.contient(95, 15));
+    
+verifier("Etape 11 : score rouge commence a zero",
+         jeu.getScoreRouge() == 0);
 
+verifier("Etape 12 : score bleu commence a zero",
+         jeu.getScoreBleue() == 0);
+
+jeu.marquerBut("Rouge");
+verifier("Etape 13 : but rouge ajoute un point",
+         jeu.getScoreRouge() == 1);
+
+jeu.marquerBut("Bleue");
+verifier("Etape 14 : but bleu ajoute un point",
+         jeu.getScoreBleue() == 1);
     std::cout << "\n" << total << " etapes executees, " << echecs << " echec(s).\n";
     return echecs == 0 ? 0 : 1;
 }
