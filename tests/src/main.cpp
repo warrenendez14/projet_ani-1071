@@ -1,98 +1,98 @@
-#include <iostream>
-#include <cstdlib>
 #include "Jeu.hpp"
+#include <cassert>
+#include <iostream>
+#include <cstdio>
+#include <fstream>
 
-int main() {
-    int total = 0;
-    int echecs = 0;
+int main()
+{
+    Jeu jeu;
 
-    auto verifier = [&](const char* nom, bool condition) {
-        ++total;
-        if (condition) {
-            std::cout << nom << " -> OK\n";
-        } else {
-            std::cout << nom << " -> ECHEC\n";
-            ++echecs;
-        }
-    };
+    // Scores et état initial
+    assert(jeu.getScoreRouge() == 0);
+    assert(jeu.getScoreBleu() == 0);
+    assert(!jeu.estTerminee());
+    assert(jeu.getEquipeQuiJoue() == "Rouge");
 
-    Capsule rouge(10, 10, "Rouge");
-    Capsule bleue(80, 10, "Bleue");
-    Ballon ballon(45, 20);
-    But but(90, 10, 10, 20);
-Jeu jeu; 
+    // Les équipes possèdent cinq capsules
+    assert(jeu.getCapsulesRouges().size() == 5);
+    assert(jeu.getCapsulesBleues().size() == 5);
 
-    std::cout << "DEBUT DES TESTS DU FOOT AUX CAPSULES\n\n";
+    for (const auto& c : jeu.getCapsulesRouges())
+        assert(c.getEquipe() == "Rouge");
 
-    verifier("Etape 1 : creation capsule rouge", rouge.getX() == 10);
-    verifier("Etape 2 : creation capsule bleue", bleue.getX() == 80);
-    verifier("Etape 3 : creation ballon", ballon.getX() == 45);
-    verifier("Etape 4 : creation but", but.getX() == 90);
+    for (const auto& c : jeu.getCapsulesBleues())
+        assert(c.getEquipe() == "Bleue");
 
-    // Etape 5
-    rouge.pichenette(5, 2);
-    verifier("Etape 5 : pichenette rouge", rouge.getVx() == 5);
+    // Le rouge joue
+    jeu.pichenetteRouge(0, 100, 0);
+    assert(jeu.getCapsulesRouges()[0].getVx() == 100);
 
-    // Etape 6
-    rouge.deplacer(1);
-    verifier("Etape 6 : deplacement rouge", rouge.getX() == 15);
+    // Le bleu ne peut pas jouer pendant le tour rouge
+    jeu.pichenetteBleue(0, -100, 0);
+    assert(jeu.getCapsulesBleues()[0].getVx() == 0);
 
-    // Etape 7
-    bleue.deplacer(2);
-    verifier("Etape 7 : deplacement bleue", bleue.getX() == 80);
+    // Le tir rouge se termine sans toucher le ballon
+    for (int i = 0; i < 300; ++i)
+        jeu.mettreAJour(0.05);
 
-    // Etape 8
-    ballon.frapper(3, 0);
-    ballon.deplacer(1);
-    verifier("Etape 8 : deplacement ballon", ballon.getX() == 48);
+    assert(jeu.getEquipeQuiJoue() == "Bleue");
 
-    // Etape 9
-    verifier("Etape 9 : identification capsule", rouge.type() == "Capsule");
+    // Le bleu peut maintenant jouer
+    jeu.pichenetteBleue(0, -100, 0);
+    assert(jeu.getCapsulesBleues()[0].getVx() == -100);
 
-    // Etape 10
-    verifier("Etape 10 : detection dans le but", but.contient(95, 15));
-    
-verifier("Etape 11 : score rouge commence a zero",
-         jeu.getScoreRouge() == 0);
+    // Le rouge ne peut pas jouer pendant le tour bleu
+    jeu.pichenetteRouge(1, 100, 0);
+    assert(jeu.getCapsulesRouges()[1].getVx() == 0);
 
-verifier("Etape 12 : score bleu commence a zero",
-         jeu.getScoreBleue() == 0);
+    // Réinitialisation
+    jeu.reinitialiserPartie();
 
-jeu.marquerBut("Rouge");
-verifier("Etape 13 : but rouge ajoute un point",
-         jeu.getScoreRouge() == 1);
+    assert(jeu.getScoreRouge() == 0);
+    assert(jeu.getScoreBleu() == 0);
+    assert(jeu.getEquipeQuiJoue() == "Rouge");
+    assert(!jeu.estTerminee());
+    assert(jeu.getCapsulesRouges()[0].getX() == 200);
+    assert(jeu.getCapsulesBleues()[0].getX() == 1080);
 
-jeu.marquerBut("Bleue");
-verifier("Etape 14 : but bleu ajoute un point",
-         jeu.getScoreBleue() == 1);
-        verifier("Etape 15 : but gauche pour l'equipe bleue",
-                  jeu.equipeQuiMarque(35, 360) == "Bleue");
+    // Sauvegarde puis relecture d'une partie
+    const char* chemin = "sauvegarde_test.txt";
 
-         verifier("Etape 16 : but droit pour l'equipe rouge",
-                  jeu.equipeQuiMarque(1245, 360) == "Rouge");
+    Jeu partieAvant;
+    partieAvant.pichenetteRouge(0, 123, -45);
 
-         verifier("Etape 17 : aucun but au centre",
-                  jeu.equipeQuiMarque(640, 360) == ""); 
-                  
-                  verifier("Etape 18 : le premier but est compte",
-                           jeu.enregistrerBut(35, 360));
+    assert(partieAvant.sauvegarder(chemin));
 
-                  verifier("Etape 19 : le score bleu augmente",
-                           jeu.getScoreBleue() == 2);
+    Jeu partieApres;
+    assert(partieApres.charger(chemin));
 
-                  verifier("Etape 20 : le meme but n'est pas recompte",
-                           !jeu.enregistrerBut(35, 360));
+    assert(partieApres.getScoreRouge() == partieAvant.getScoreRouge());
+    assert(partieApres.getScoreBleu() == partieAvant.getScoreBleu());
+    assert(partieApres.getEquipeQuiJoue() == partieAvant.getEquipeQuiJoue());
+    assert(partieApres.getCapsulesRouges()[0].getX() ==
+           partieAvant.getCapsulesRouges()[0].getX());
+    assert(partieApres.getCapsulesRouges()[0].getVx() ==
+           partieAvant.getCapsulesRouges()[0].getVx());
+    assert(partieApres.getCapsulesRouges()[0].getVy() ==
+           partieAvant.getCapsulesRouges()[0].getVy());
 
-                  verifier("Etape 21 : le score bleu ne double pas",
-                           jeu.getScoreBleue() == 2);
+    const char* cheminInvalide = "sauvegarde_invalide_test.txt";
+    {
+        std::ofstream fichierInvalide(cheminInvalide);
+        fichierInvalide << "MAUVAISE_VERSION\n";
+        assert(fichierInvalide);
+    }
 
-                  jeu.enregistrerBut(640, 360); // Le ballon est sorti du but : le verrou se réarme.
+    const double xAvantChargementInvalide =
+        partieApres.getCapsulesRouges()[0].getX();
 
-                  verifier("Etape 22 : un nouveau but peut etre compte",
-                           jeu.enregistrerBut(35, 360));
+    assert(!partieApres.charger(cheminInvalide));
+    assert(partieApres.getCapsulesRouges()[0].getX() ==
+           xAvantChargementInvalide);
 
-                  verifier("Etape 23 : le nouveau but ajoute un point",
-                           jeu.getScoreBleue() == 3);
-    std::cout << "\n" << total << " etapes executees, " << echecs << " echec(s).\n";
-    return echecs == 0 ? 0 : 1;
+    std::remove(cheminInvalide);
+    std::remove(chemin);
+    std::cout << "\nTOUS LES TESTS PASSENT !\n";
+    return 0;
 }
